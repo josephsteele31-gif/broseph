@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: broseph-candy-christmas
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /snapshot
+    envVars:
+      - key: HOSTED
+        value: '1'
+      - key: HOST_KEY
+        generateValue: true

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mindpop-pro
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.11.1
+      - key: NODE_ENV
+        value: production
+      - key: FREE_BETA
+        value: "1"
+      - key: ADMIN_USERNAME
+        value: Broseph
+      - key: PRICE_LABEL
+        value: 'CAD $4.99/month'
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
